@@ -72,7 +72,7 @@ export default function Users() {
         setSuccess('');
 
         try {
-            const res = await apiClient.post('/admin/staff/register', {
+            await apiClient.post('/admin/staff/register', {
                 officialId: formData.officialId,
                 roleType: formData.roleType,
                 department: formData.department || null,
@@ -101,7 +101,7 @@ export default function Users() {
         }
 
         try {
-            const res = await apiClient.delete(`/admin/staff/${staffId}`);
+            await apiClient.delete(`/admin/staff/${staffId}`);
             setSuccess('Staff member deleted successfully');
             fetchStaff();
         } catch (err: any) {

@@ -32,8 +32,6 @@ export default function Profile() {
     useEffect(() => {
         // For now, we'll just populate from localStorage
         // In a real app, you'd fetch this from an API endpoint
-        const token = localStorage.getItem('token');
-        const role = localStorage.getItem('role');
         setProfile((prev) => ({
             ...prev,
             full_name: localStorage.getItem('userName') || '',

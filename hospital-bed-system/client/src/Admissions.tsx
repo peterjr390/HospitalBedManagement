@@ -66,13 +66,6 @@ export default function Admissions() {
         }
     };
 
-    const statusDotColor = (status: string) => {
-        if (status.includes('Pending')) return 'bg-amber-500';
-        if (status === 'Assigned') return 'bg-emerald-500';
-        if (status === 'Rejected') return 'bg-rose-500';
-        return 'bg-gray-400';
-    };
-
     const statusBgColor = (status: string) => {
         if (status.includes('Pending')) return 'bg-amber-100 text-amber-800';
         if (status === 'Assigned') return 'bg-emerald-100 text-emerald-800';
