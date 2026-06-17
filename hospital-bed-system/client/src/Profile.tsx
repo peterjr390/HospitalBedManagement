@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import apiClient from './config/api';
 import Sidebar from './components/Sidebar';
 
 interface PatientProfile {
