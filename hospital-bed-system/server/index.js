@@ -9,22 +9,34 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
-const pool = new Pool({
-    user: process.env.DB_USER,
-    host: process.env.DB_HOST,
-    database: process.env.DB_NAME,
-    password: process.env.DB_PASSWORD,
-    port: process.env.DB_PORT,
-    connectionString: process.env.DB_URL,
-});
+const connectionString = process.env.DATABASE_URL || process.env.DB_URL;
 
+const pool = new Pool(
+  connectionString
+    ? {
+        connectionString,
+        ssl: {
+          rejectUnauthorized: false,
+        },
+      }
+    : {
+        user: process.env.DB_USER,
+        host: process.env.DB_HOST,
+        database: process.env.DB_NAME,
+        password: process.env.DB_PASSWORD,
+        port: process.env.DB_PORT,
+      }
+);
 // Test connection on startup
 pool.connect()
-    .then(() => console.log('✅ Connected to PostgreSQL database!'))
-    .catch(err => {
-        console.error('❌ Failed to connect to database:', err.message);
-        process.exit(1);
-    });
+  .then(client => {
+    console.log('✅ Connected to PostgreSQL database!');
+    client.release();
+  })
+  .catch(err => {
+    console.error('❌ Failed to connect to database:', err.message);
+    process.exit(1);
+  });
 // Serve a simple test page
 app.get('/test', (req, res) => {
     res.send(`
