@@ -10,6 +10,10 @@ import Signup from './Signup';
 import Beds from './Beds';
 import Admissions from './Admissions';
 import Profile from './Profile';
+import NurseProfile from './NurseProfile';
+import DoctorProfile from './DoctorProfile';
+import AdminProfile from './AdminProfile';
+import CleanerProfile from './CleanerProfile';
 import Users from './Users';
 import Wards from './Wards';
 import Analytics from './Analytics';
@@ -251,12 +255,52 @@ function App() {
           }
         />
 
-        {/* Protected Profile page */}
+        {/* Protected Profile pages */}
         <Route
           path="/profile"
           element={
             token && role?.toLowerCase() === 'patient' ? (
               <Profile />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+        <Route
+          path="/doctor-profile"
+          element={
+            token && role?.toLowerCase().includes('doctor') ? (
+              <DoctorProfile />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+        <Route
+          path="/nurse-profile"
+          element={
+            token && role?.toLowerCase().includes('nurse') ? (
+              <NurseProfile />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+        <Route
+          path="/admin-profile"
+          element={
+            token && role?.toLowerCase() === 'hospital administrator' ? (
+              <AdminProfile />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+        <Route
+          path="/cleaner-profile"
+          element={
+            token && role?.toLowerCase() === 'cleaning' ? (
+              <CleanerProfile />
             ) : (
               <Navigate to="/login" replace />
             )

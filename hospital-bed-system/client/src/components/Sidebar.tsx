@@ -8,11 +8,13 @@ export default function Sidebar() {
     const allNavItems: Record<string, Array<{ path: string; label: string; icon: any }>> = {
         nurse: [
             { path: '/nurse-dashboard', label: 'Dashboard', icon: Home },
+            { path: '/nurse-profile', label: 'Profile', icon: User },
             { path: '/beds', label: 'Beds', icon: Bed },
             { path: '/admissions', label: 'Admissions', icon: ClipboardList },
         ],
         doctor: [
             { path: '/doctor-dashboard', label: 'Dashboard', icon: Home },
+            { path: '/doctor-profile', label: 'Profile', icon: User },
             { path: '/admissions', label: 'Admissions', icon: ClipboardList },
         ],
         patient: [
@@ -21,9 +23,11 @@ export default function Sidebar() {
         ],
         cleaning: [
             { path: '/cleaner-dashboard', label: 'Dashboard', icon: Home },
+            { path: '/cleaner-profile', label: 'Profile', icon: User },
         ],
         'hospital administrator': [
             { path: '/admin-dashboard', label: 'Dashboard', icon: BarChart3 },
+            { path: '/admin-profile', label: 'Profile', icon: User },
             { path: '/analytics', label: 'Analytics', icon: TrendingUp },
             { path: '/wards', label: 'Wards', icon: Building2 },
             { path: '/beds', label: 'Beds', icon: Bed },
